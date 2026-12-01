@@ -1,0 +1,25 @@
+/* The separate red-tipped lot slides behind the lip of the photographed vessel. */
+.dish-picker {
+  position: absolute; z-index: 3; right: 6.6%; bottom: 18.3%;
+  height: min(15svh,10vw); aspect-ratio: 611 / 1516;
+  display: block; cursor: pointer; touch-action: pan-y pinch-zoom;
+}
+.lots-cup, .lots-tube, .dish-lever-input { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lots-cup { display: block; pointer-events: none; transform-origin: 50% 95%; }
+.lots-tube { filter: drop-shadow(2px 2px 1px #1b0d0880) drop-shadow(3px 5px 3px #1309056b); }
+.lots-stick { position: absolute; left: 39%; top: 7%; width: 21%; height: auto; transform-origin: 50% 90%; }
+.dish-picker::before { scale: 1.4 1.2; }
+.dish-lever-input { z-index: 1; padding: 0; margin: 0; opacity: 0; cursor: pointer; }
+.dish-picker:has(:focus-visible) .lots-tube {
+  filter: drop-shadow(1px 0 0 #f2dfae) drop-shadow(-1px 0 0 #f2dfae) drop-shadow(0 1px 3px #d9b47d);
+}
+.c2-book:focus-visible { outline: 2px solid #e6d5ac; outline-offset: 4px; border-radius: 4px; }
+@media (forced-colors:active) {
+  .dish-picker:has(:focus-visible) { outline: 2px solid Highlight; outline-offset: 4px; }
+}
+.dish-picker:has(:disabled) { opacity: .6; }
+@media (max-width:740px) {
+  .dish-picker { right: 6.4%; bottom: 10%; height: min(9.5svh,20vw); min-width: 44px; }
+  .lots-tube { object-fit: contain; }
+  .lots-stick { left: 43%; width: 15.5%; }
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#20160e"><title>料理卡集 · 厨房之路</title>
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
+<style>
+:root{--ink:#302f29;--muted:#655f54;--accent:#8d372b;--line:#d6d0c2;--paper:#f8f1e1;--grain:url("paper-grain.png");--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;--ui-font:"LXGW WenKai","Noto Serif SC",sans-serif;--hand:var(--serif);--sans:var(--ui-font);--card-h:clamp(415px,min(64svh,135vw),610px);--card-w:calc(var(--card-h) * .721);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:var(--ink);font:15px/1.55 var(--sans)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #45634f;outline-offset:4px}button:disabled{cursor:default;opacity:.45}button{touch-action:manipulation}button::-moz-focus-inner{border:0}body:has(dialog[open]){overflow:hidden}
+.site{width:min(1500px,100%);margin:auto;min-height:100svh;display:flex;flex-direction:column}.mast{display:flex;align-items:center;justify-content:space-between;margin:0 clamp(18px,4.5vw,75px);min-height:84px;border-bottom:1px solid #deded3}.brand{display:flex;gap:12px;align-items:center;font:bold 25px/1.2 var(--hand);letter-spacing:.08em}.brand img{width:32px;height:32px}.navbtn,.plain,.tab,.yearselect{background:none;border:0}.navbtn,.plain,.tab{min-height:44px;padding:8px 12px}.navbtn{color:#504f44;display:inline-flex;align-items:center;gap:7px}.icon{width:19px;height:19px;display:block}.site main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(15px,2.6svh,32px);padding:32px 12px 20px}.scene{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;min-height:calc(var(--card-h) + 16px);perspective:1750px}.scene:before{content:"";position:absolute;width:min(80%,750px);height:90%;background:radial-gradient(ellipse,#e2dfd33c 5%,#e2dfd300 70%);pointer-events:none;z-index:-1}
+.book{width:var(--card-w);height:var(--card-h);position:relative;transform-style:preserve-3d;transition:transform .64s cubic-bezier(.22,.7,.2,1);transform:rotate(-1.6deg)}.book.open{transform:translateX(49%) rotate(.3deg)}.leaf,.cover,.inside{position:absolute;inset:0;border:1px solid #d5cbb6;background-color:var(--paper);background-image:var(--grain);border-radius:2px 4px 4px 2px}.inside{box-shadow:1px 2px 0 #fffdf8,2px 3px 0 #c7bfaa,4px 8px 18px #43331515,8px 18px 36px #42341f13}.leaf{transform-origin:left center;transform-style:preserve-3d;transition:transform .66s cubic-bezier(.25,.7,.2,1);background:transparent;border:0;z-index:2}.open .leaf{transform:rotateY(-177deg)}.cover,.verso{backface-visibility:hidden;-webkit-backface-visibility:hidden}.cover{overflow:hidden;display:flex;flex-direction:column;align-items:center;box-shadow:inset 3px 0 4px -4px #665335,2px 5px 16px #43351c13}.cover:after{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid var(--rule,#885c4d65);outline:1px solid var(--rule,#885c4d65);outline-offset:3px}
+.topline,.folio{position:absolute;left:9.5%;right:9.5%;display:flex;align-items:center;justify-content:space-between;font:12px/1.3 var(--sans);color:var(--accent)}.topline{top:7.2%}.topline span:first-child{letter-spacing:.25em}.index,.date{font:italic 14px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}.front-title{position:absolute;margin:0;top:14.2%;left:5%;right:5%;text-align:center;color:var(--accent);font:700 clamp(38px,calc(var(--card-w) * .14),65px)/1.14 var(--hand);letter-spacing:.055em}.food{position:absolute;inset:28.7% 6.8% 21.2%;border:0;padding:0;isolation:isolate;background:none;display:grid;place-items:center;outline-offset:0}.food img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0px 4px 3px #5e473019);transition:transform .2s ease}.food:hover img{transform:scale(1.019)}.food:focus-visible{outline-offset:-12px}.steam{position:absolute;inset:0;pointer-events:none}.steam i{position:absolute;bottom:46%;left:42%;height:39%;width:10%;border-left:3px solid #fff8e7;filter:blur(2px);border-radius:50%;opacity:0}.steam i:nth-child(2){left:53%;height:45%}.steam i:nth-child(3){left:62%;height:31%}.food.breathe .steam i{animation:steam 1.1s ease-out both}.food.breathe .steam i:nth-child(2){animation-delay:.11s}.food.breathe .steam i:nth-child(3){animation-delay:.22s}@keyframes steam{0%{opacity:0;transform:translateY(6px) rotate(8deg)}23%{opacity:.95}100%{opacity:0;transform:translateY(-34px) rotate(-11deg)}}
+.cover-action{position:absolute;bottom:10.7%;background:none;border:0;border-bottom:1px solid var(--accent);color:var(--accent);min-height:44px;padding:6px 6px 3px;font:600 16px/1.5 var(--serif);display:inline-flex;align-items:center;gap:9px}.cover-action:hover{background:#fff8}.folio{bottom:5.6%;color:#756c59;font-size:11px}.folio time{font:12px/1 Georgia,serif}
+.inside,.verso{padding:clamp(19px,calc(var(--card-w) * .085),38px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}.verso{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(to left,#50401614,transparent 7%),var(--grain),var(--paper);border:1px solid #d5cbb6;box-shadow:inset 3px 0 9px #49371c09}.inside{background-image:linear-gradient(90deg,#69532416,transparent 8%),var(--grain)}.inside h2,.verso h2,dialog h2{font:700 31px/1.25 var(--hand);color:var(--accent);margin:0 0 16px}.inside h3,.verso h3{font:700 17px/1.5 var(--serif);margin:16px 0 6px}.inside ol{padding-left:1.4em;margin:7px 0}.inside li{padding:4px 0 6px 2px}.inside li::marker{color:var(--accent);font:italic 15px Georgia,serif}.inside,.verso{font-size:15px;line-height:1.75}.ingredients{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 14px;margin:0;border-block:1px solid #c5baa3;padding-block:6px}.ingredients dt,.ingredients dd{margin:0}.ingredients dd{text-align:right;color:#6e665b}.inside p,.verso p{margin:4px 0 12px}.inner-photo{width:100%;height:calc(var(--card-h)*.27);object-fit:cover;border:4px solid #fffaf1;box-shadow:0 2px 5px #3d2c2014}.yearselect{max-width:100%;min-height:44px;border-bottom:1px solid #bba98b;padding:4px}.mobile-tabs{display:none}
+.dock{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #dfdfd6;border-radius:20px;padding:5px 9px;background:#fffffff2;box-shadow:0 6px 16px -8px #3e352a42}.dock button{border:0;background:none;min-width:44px;height:48px;display:grid;place-items:center;color:#3f443c;border-radius:11px;position:relative}.dock button:hover{background:#f0efe7}.dock button[aria-pressed="true"]:not(.thumb){background:#ebe8dc}.dock .thumb{min-width:45px}.thumb img{width:29px;height:36px;object-fit:contain;padding:3px;background:#f9efdd;box-shadow:0 1px 3px #37291c47;transform:rotate(6deg) scale(.9);opacity:.58}.thumb:nth-child(even) img{transform:rotate(-5deg) scale(.9)}.thumb[aria-pressed=true] img{opacity:1;transform:translateY(-2px) rotate(-3deg)}.thumb[aria-pressed=true]:after{content:"";position:absolute;bottom:0;width:15px;height:2px;background:var(--accent)}.sep{width:1px;height:25px;background:#dddcd3;margin:0 2px}.foot{margin:0 clamp(18px,4.5vw,75px);padding:13px 0;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e0dfd5;color:#77766b;font-size:12px}.foot a{color:inherit}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{border:1px solid #cdc4b3;background:#faf7ec;color:var(--ink);border-radius:5px;padding:24px;width:min(500px,94vw);max-height:84svh}dialog::backdrop{background:#23251e59}.dlg-head{display:flex;align-items:center;justify-content:space-between}.dlg-head h2{margin:0}.search{width:100%;margin:18px 0 10px;min-height:44px;padding:8px 13px;border:1px solid #b1aa98;border-radius:4px;background:white}.note-list{display:grid;gap:4px}.note-list details{border-bottom:1px solid #d6d0c2;padding:6px 0}.note-list summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}.note-list p{margin:4px 0 12px;line-height:1.75}
+@media(max-width:740px){:root{--card-w:min(calc(100vw - 56px),calc(64svh * .721),385px);--card-h:calc(var(--card-w) / .721)}.mast{min-height:63px}.brand{font-size:22px}.brand img{width:28px;height:28px}.site main{gap:16px;padding:18px 10px}.book.open{transform:none}.open .leaf{transform:rotateY(-96deg);visibility:hidden;pointer-events:none}.mobile-tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 9px}.tab{font-size:14px;padding:4px 8px}.tab[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}.small-history{display:block}.foot{font-size:11px}.dock{gap:1px;padding-inline:5px}.dock button,.dock .thumb{min-width:44px}.topline{font-size:11px}}
+@media(min-width:741px){.small-history{display:none!important}.inside .recipe-content[hidden]{display:block}.book.open .verso{visibility:visible}}[hidden]{display:none!important}body.paused *{animation-duration:.001ms!important;transition-duration:.001ms!important} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+@media(min-width:741px){:root{--card-w:min(calc(var(--card-h) * .721),calc(47vw - 18px))}}
+@media(max-width:360px){.dock{gap:0;padding-inline:3px}.dock .sep{margin:0;width:1px}.site main{padding-inline:4px}.dock button,.dock .thumb{min-width:44px;width:44px}.book{transform:rotate(-1deg)}.front-title{font-size:35px}}
+#history ol,#mobile-history ol{padding-inline-start:1.4em;margin:7px 0}
+#history li,#mobile-history li{padding:4px 0 7px 3px}
+#history li::marker,#mobile-history li::marker{color:var(--accent)}
+.pantry summary{cursor:pointer;min-height:44px;padding:7px 0;color:var(--accent);font:700 17px/1.75 var(--serif)}
+.pantry summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pantry:not([open]){border-bottom:1px solid var(--line)}
+@media(max-width:385px){
+  .dock{display:grid;grid-template-columns:repeat(4,44px);gap:0 3px;padding:3px 8px}
+  #thumbs{display:flex!important;grid-area:1 / 1 / 2 / -1;justify-content:center}
+  .dock .sep{display:none}
+  .dock button{height:44px}
+}
+.mast-actions{display:flex;align-items:center;gap:clamp(6px,2vw,22px)}.dish-shortcut{display:inline-flex;align-items:center;min-height:44px;color:#873e30;text-decoration:underline;text-underline-offset:4px;font:600 15px var(--serif)}.dish-shortcut:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:430px){.mast{margin-inline:12px;gap:6px}.mast-actions{gap:6px}.mast-actions .navbtn{padding-inline:4px;font-size:13px}.dish-shortcut{font-size:14px}.brand{gap:5px;font-size:20px}}
+</style><link rel="stylesheet" href="potato-foil.css?v=1.0.0"><link rel="stylesheet" href="dish-lever.css?v=1.0.0"><link rel="stylesheet" href="card-glow.css?v=1.0.0"><link rel="stylesheet" href="kitchen-aurora.css?v=1.0.0"><link rel="stylesheet" href="dish-collections.css?v=1.0.0"><link rel="stylesheet" href="nav-light.css?v=1.0.0"><link rel="stylesheet" href="acrylic-rack.css?v=1.0.0"><link rel="stylesheet" href="g12.css?v=1.0.0"><link rel="stylesheet" href="c2-stage.css?v=1.0.0"></head><body class="foil-view" data-loading><div class="site">
+<header class="mast"><div class="brand"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 48 48" fill="none"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 2 31 9 39 9 39 17 46 24 39 31 39 39 31 39 24 46 17 39 9 39 9 31 2 24 9 17 9 9 17 9Z"/><path d="M12 28h24M15 25a9 9 0 0 1 18 0M23 15h2M17 33h14"/></g></svg><span class="brand-wordmark"><strong>厨房之路</strong><small>已收录 <span class="brand-count" id="brand-count">00</span> 道</small></span></div><!-- From Uiverse.io by nima-mollazadeh - https://uiverse.io/nima-mollazadeh/terrible-panda-97
+MIT License, Copyright (c) nima-mollazadeh (XoCode) -->
+<nav class="mast-actions" aria-label="卡集导航"><button class="navbtn nav-light" id="unlocked-open" type="button" aria-controls="dish-collection" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>菜品总览</button><button class="navbtn nav-light" id="notes-open" type="button" aria-controls="notes" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2ZM4 17c0-1 1-2 2-2h13M9 4v6l2-1.5 2 1.5V4"/></svg>厨师秘笈</button></nav></header>
+<main>
+  <div class="c2-world">
+    <div class="c2-backdrop" aria-hidden="true"></div>
+    
+    <div class="c2-objects">
+      <section class="scene rack-scene" id="rack-scene" aria-label="菜品展示"><div class="rack-guides" id="rack-guides" aria-hidden="true"></div><div class="rack-bank" id="rear-bank"></div><div class="rack-bank" id="side-bank"></div><div class="rack-lips" id="rack-lips" aria-hidden="true"></div><p class="empty-card" id="empty-card" hidden>还没有料理卡</p><div class="book foil" id="book">
+<div class="leaf"><template id="foil-layout">
+  <span class="food" data-home-id="food"><img data-home-id="hero-photo" alt="" draggable="false"></span>
+  <span class="enamel-label"></span><span class="front-title"></span><span class="enamel-subtitle"></span>
+  <span class="sr" data-home-id="face-heading"></span><span class="sr" data-home-id="face-caption"></span>
+  <span class="pearl-bloom" aria-hidden="true"></span><span class="porcelain-crackle" aria-hidden="true"></span>
+  <span class="porcelain-glaze foil-glare" aria-hidden="true"></span><span class="foil-settle-glint" aria-hidden="true"></span>
+  <span class="porcelain-rim" aria-hidden="true"></span>
+</template>
+<section class="cover" id="cover" role="button" tabindex="0" aria-controls="inspect"></section></div></div></section>
+      <button class="c2-book" type="button" id="c2-book" aria-label="翻开厨师秘笈" title="翻开厨师秘笈" aria-controls="notes" aria-haspopup="dialog">
+        <img src="images/g17-stage/s3-codex-book.webp" alt="" width="1072" height="1475" draggable="false">
+      </button>
+      <label class="dish-picker" for="dish-switch">
+        <input class="dish-lever-input" id="dish-switch" type="checkbox" aria-label="随机出三菜" aria-describedby="dish-switch-help">
+        <span class="lots-cup" aria-hidden="true">
+          <img class="lots-stick" src="images/g17-stage/s3-lots-stick.webp" alt="" width="211" height="1015" draggable="false">
+          <img class="lots-tube" src="images/g17-stage/s3-lots-tube.webp" alt="" width="611" height="1516" draggable="false">
+        </span>
+      </label>
+    </div>
+  </div>
+  <span class="sr" id="dish-switch-help">点按签筒摇签随机出三菜</span>
+  <div class="rack-controls"><nav class="dock dish-dock" aria-label="料理卡片操作"><button id="flip" aria-label="翻开菜谱" title="翻开菜谱（O）" aria-pressed="false"></button><button type="button" id="pure-stage" aria-label="纯净预览（隐藏界面）" title="纯净预览（隐藏界面）" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></nav>
+<!-- From Uiverse.io by nazar-gavrylyk - https://uiverse.io/nazar-gavrylyk/slippery-snake-30
+MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
+<div class="card-tools" aria-label="管理卡面"><button type="button" class="card-glow" id="add-card" aria-label="新增卡面" title="新增卡面"><span aria-hidden="true">＋</span></button><button type="button" id="edit-card" class="card-glow" aria-label="编辑卡面" title="编辑卡面"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m15 4 5 5M4 20l1-5L16 4a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19zM12 20h8"/></svg><span class="sr">编辑卡面</span></button></div></div>
+<button type="button" id="pure-stage-exit" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="desktop-label">恢复界面 · ESC</span><span class="touch-label">轻触恢复界面</span></button>
+<p class="feedback" id="library-status" role="status" hidden></p>
+<div class="sr" role="status" id="announce"></div></main>
+<span class="sr" id="source-label">水彩封面</span></div>
+<dialog class="dish-collection" id="dish-collection" aria-labelledby="collection-title">
+  <header class="collection-head">
+    <div><h2 id="collection-title">菜品总览</h2><p id="collection-count"></p></div>
+    <div class="collection-tabs" role="group" aria-label="总览视图"><button type="button" data-view="wall" aria-pressed="true">全屏壁纸墙</button><button type="button" data-view="atlas" aria-pressed="false">扇形图鉴</button></div>
+    <div class="wall-tools">
+      <button type="button" class="collection-pill" id="wall-motion">暂停漂移</button>
+      <button type="button" class="collection-pill" id="pure-wall">纯净壁纸</button>
+      <div class="wall-search">
+        <button type="button" id="wall-search-toggle" aria-label="搜索菜品" aria-controls="wall-search-input" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <input id="wall-search-input" type="search" placeholder="菜名、釉色或食材" aria-label="按菜名、釉色或食材搜索" inert>
+        <output id="wall-search-status" aria-live="polite"></output>
+      </div>
+    </div>
+    <button type="button" class="collection-close" id="collection-close" aria-label="关闭并返回卡集" autofocus>×</button>
+    <nav id="dish-filters" aria-label="菜品分类"></nav>
+  </header>
+  <section id="collection-wall" hidden>
+    <div class="wall-window" id="wall-window"><div class="wall-plane" id="wall-plane"></div></div>
+
+  </section>
+  <section id="collection-atlas" hidden>
+    <div class="atlas-stage" id="atlas-stage" role="group" aria-label="本扇菜品"></div>
+    <div class="atlas-foot">
+      <span class="atlas-hint">点选卡片查看菜谱</span>
+      <nav class="atlas-pager" aria-label="图鉴翻扇">
+        <button type="button" id="atlas-prev" aria-label="上一扇菜品">←</button>
+        <span id="atlas-page" aria-live="polite"></span>
+        <button type="button" id="atlas-next" aria-label="下一扇菜品">→</button>
+      </nav>
+    </div>
+  </section>
+  <div class="collection-empty" id="collection-empty" hidden><p>卡集中还没有菜品</p><button type="button" class="collection-pill" id="collection-add">添加第一张卡面</button></div>
+</dialog>
+<dialog id="inspect" aria-labelledby="inspect-title">
+  <div class="inspect-stage">
+    <div class="inspect-card-area">
+      <div class="inspection-mark"><span id="inspect-glaze"></span></div>
+      <div id="inspect-card" class="foil foil-mini"><div class="inspect-grip"><div class="hard-card">
+        <div class="cover" id="inspect-front" role="button" tabindex="0" aria-label="翻转看卡背"></div>
+        <section class="card-back-face" id="inspect-back">
+          <header class="back-heading"><span class="back-seal">手记</span><div><small>厨房之路 · 菜谱笺</small><h2 id="back-title"></h2></div></header>
+          <div class="mobile-inspect-tabs segmented"><span class="inspect-tab-indicator" aria-hidden="true"></span><button data-mobile-pane="recipe" aria-pressed="true">食材做法</button><button data-mobile-pane="history" aria-pressed="false">实做手记</button><button data-mobile-pane="notes" aria-pressed="false">相关秘笈</button></div>
+          <div class="back-scroll" id="back-scroll"><div id="back-history"></div><div id="back-recipe" hidden></div><div id="back-notes" hidden></div></div>
+        </section>
+      </div></div></div>
+      <div class="inspect-card-controls"><button type="button" id="turn-card" class="gold-pill">翻转看卡背</button><button type="button" id="mobile-return" class="gold-pill">收卡入匣 ×</button></div>
+    </div>
+    <section class="inspect-panel">
+      <header class="inspect-header"><div><small>菜谱档案</small><h2 id="inspect-title"></h2><span id="attempt-badge" class="badge"></span></div><button id="inspect-close" class="gold-pill">收卡入匣 ×</button></header>
+      <div class="segmented inspect-tabs"><span class="inspect-tab-indicator" aria-hidden="true"></span><button data-inspect-pane="recipe" aria-pressed="true">食材做法</button><button data-inspect-pane="history" aria-pressed="false">实做手记</button><button data-inspect-pane="notes" aria-pressed="false">相关秘笈</button></div>
+      <div class="inspect-scroll"><div id="inspect-recipe"></div><div id="inspect-history" hidden></div><div id="inspect-notes" hidden></div></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="card-editor" aria-labelledby="editor-title">
+  <form id="card-form" novalidate>
+    <header class="dlg-head"><div><small class="eyebrow">厨房之路 · 瓷牌工记</small><h2 id="editor-title">造卡雅集</h2></div><button type="button" id="cancel-editor" class="plain">取消 ×</button></header>
+    <div class="forge-layout">
+      <aside class="forge-preview"><div class="foil foil-mini" id="forge-card"><div class="cover" id="forge-face"></div></div><p>移动指针查看釉面反光</p></aside>
+      <section class="forge-entry">
+        <div class="segmented"><span class="inspect-tab-indicator" aria-hidden="true"></span><button type="button" data-forge="face" aria-pressed="true">瓷面题字</button><button type="button" data-forge="recipe" aria-pressed="false">方笺配方</button></div>
+        <div id="forge-face-fields">
+          <label>菜名<input id="field-name" maxlength="60" required autocomplete="off" placeholder="例如，蒜蓉粉丝虾"></label>
+          <label>菜品分类<select id="field-category"></select></label>
+          <div class="enamel-control">
+            <div class="enamel-heading"><span id="glaze-heading">瓷牌釉色</span><output id="enamel-label" aria-live="polite"></output></div>
+            <div id="enamel-picker" role="group" aria-labelledby="glaze-heading"></div>
+          </div>
+          <label>卡面小标题<input id="field-heading" maxlength="32" placeholder="例如，金银蒜蓉酱"></label>
+          <label>卡面短说明<textarea id="field-caption" rows="3" maxlength="160" placeholder="写下这道菜的特色或关键手法"></textarea></label>
+          <div class="art-field" id="drop-image"><div class="art-preview"><img id="image-preview" alt="待保存的封面图片" hidden><span id="preview-empty">＋</span></div><div><button type="button" id="pick-image">拖拽 / 点击换图</button><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden><small>JPG · PNG · WebP · GIF · AVIF</small></div></div>
+        </div>
+        <div id="forge-recipe-fields" hidden><h3>食材与用量</h3><div id="field-ingredients"></div><button type="button" id="add-ingredient">＋ 添加一项食材</button><div id="field-steps"></div></div>
+      </section>
+    </div>
+    <p class="form-error" id="editor-error" role="alert" hidden></p>
+    <footer class="editor-actions"><span id="editor-delete-action" hidden><button type="button" id="delete-card" class="danger">销毁卡面</button></span><span id="delete-confirm" hidden>确认销毁这张卡？ <button type="button" id="keep-card">取消</button> <button type="button" id="confirm-delete" class="danger">确认销毁</button></span><small class="card-editor-storage">本地珍藏 · 自动保留</small><button class="primary" id="save-card" type="submit">入匣珍藏</button></footer>
+  </form>
+</dialog>
+<dialog id="notes" aria-labelledby="codex-title" data-page="contents" data-book-phase="closed" autofocus>
+  <div class="codex-viewport">
+    <div class="codex-spread">
+      <div class="book-axis">
+        <div class="book-right-shell">
+          <section class="book-page reading-page" aria-label="秘笈内页">
+            <header class="folio-head"><span>秘笈正页</span><button id="add-note">提笔撰记</button></header>
+            <p id="codex-feedback" class="feedback" role="status" hidden></p>
+            <article id="note-reader"></article>
+            <form id="note-form" hidden><label>秘笈标题<input id="note-title" required maxlength="80"></label><div class="eyebrow">技艺分类</div><div id="note-categories" class="badge-row"></div><label>秘笈正文<textarea id="note-text" rows="5" required maxlength="2000"></textarea></label><div class="eyebrow">关联料理卡</div><div id="note-dishes" class="badge-row"></div><p id="note-error" class="form-error" hidden></p><footer class="editor-actions"><button type="button" id="cancel-note" class="plain">返回内页</button><button class="gold-pill" type="submit">保存秘笈</button></footer></form>
+          </section>
+        </div>
+        <div class="book-hinge-leaf">
+          <div class="cloth-cover" aria-hidden="true">
+            <div class="codex-binding"><i></i><i></i><i></i><i></i></div>
+            <span>厨师秘笈</span>
+          </div>
+          <section class="book-page contents-page" id="codex-list" aria-label="秘笈目录">
+            <header class="folio-head"><span>厨艺手录</span><span id="note-count"></span></header>
+            <h2 id="codex-title">厨师秘笈</h2>
+            <div id="note-filters" class="badge-row" aria-label="秘笈分类"></div>
+            <input aria-label="搜索厨房秘笈" type="search" class="search" id="query" placeholder="搜索菜名、技艺或关键词">
+            <div class="note-list" id="note-list"></div>
+          </section>
+        </div>
+      </div>
+      <img class="book-handoff" src="images/g17-stage/s3-codex-book.webp" alt="" aria-hidden="true" draggable="false">
+    </div>
+    <div class="book-tools">
+      <nav class="bookmarks" aria-label="秘笈书签"><button type="button" data-bookmark="contents">目录</button><button type="button" data-bookmark="leaf">内页</button></nav>
+      <button id="close-notes" aria-label="关闭秘笈">×</button>
+    </div>
+  </div>
+</dialog><script src="journal.js?v=1.0.0"></script><script src="card-library.js?v=1.0.0"></script><script src="gallery.js?v=1.0.0"></script><script src="acrylic-rack.js?v=1.0.0"></script><script src="g12.js?v=1.0.0"></script><script src="card-editor.js?v=1.0.0"></script><script src="dish-collections.js?v=1.0.0"></script><script src="c2-stage.js?v=1.0.0"></script></body></html>

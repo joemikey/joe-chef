@@ -1,0 +1,12 @@
+.foil-view .mast .navbtn.nav-light {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 36px; height: clamp(36px,4.15svh,46px); padding: 0 1.02em;
+  border: 1px solid #ccc9af57; border-radius: 999px;
+  background: #1e231dcc; color: #efe9d7; box-shadow: none;
+  font: 400 clamp(13px,.9vw,17px)/1.25 var(--sans);
+}
+.mast .nav-light .icon { width: 1.12em; height: 1.12em; }
+.foil-view .mast .navbtn.nav-light:hover { background: #38392de6; border-color: #e4d9bd84; color: #fff6e1; }
+@media(max-width:740px) {
+  .foil-view .mast .navbtn.nav-light { padding: 0 .7em; font-size: 12px; gap: .38em; }
+}

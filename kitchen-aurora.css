@@ -1,0 +1,5 @@
+/* The photograph supplies the room light. The cabinet recedes as its wall opens. */
+.c2-world { transition: opacity 340ms ease; }
+body.collection-camera .c2-world { opacity: .85; }
+body.paused .c2-world { transition: none; }
+@media (prefers-reduced-motion:reduce) { .c2-world { transition: none; } }

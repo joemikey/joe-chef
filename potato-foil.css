@@ -1,0 +1,199 @@
+/* K3 cloisonné fronts share one 750 × 1050 registration in every collection view. */
+@property --foil-u {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: .5;
+}
+@property --foil-v {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: .5;
+}
+
+
+body.foil-view { background: #15141c; color: #f4f0e6; }
+.foil-view .mast, .foil-view .foot { border-color: #383540; }
+.foil-view .navbtn, .foil-view .dish-shortcut, .foil-view .foot { color: #d0cbd3; }
+.foil-view .inside, .foil-view .verso { color: var(--ink); }
+.foil-view .scene {
+  --card-w: min(320px, calc(100vw - 44px));
+  --card-h: calc(var(--card-w) * 1.4);
+}
+.foil-view .scene::before {
+  width: min(96%, 880px); height: 112%;
+  background: radial-gradient(ellipse at 50% 50%, #4f445e40, transparent 67%);
+}
+.foil-view .dock { background: #23222b; border-color: #44414c; }
+.foil-view .dock button { color: #f7f4eb; }
+.foil-view .dock button:hover, .foil-view .dock button[aria-pressed=true]:not(.thumb) { background: #393541; }
+.foil-view .sep { background: #524d58; }
+.foil-view .thumb[aria-pressed=true]::after { background: #ffdf8b; }
+
+
+.book.foil { --tilt: 9deg; --magnify: 1; }
+.book.foil:not(.open) {
+  touch-action: pan-y pinch-zoom;
+  transform: rotateY(calc((var(--foil-u) - .5) * 2 * var(--tilt)))
+             rotateX(calc((.5 - var(--foil-v)) * 2 * var(--tilt))) scale(var(--magnify));
+  transition: transform .2s ease-out;
+}
+.foil .leaf, .foil .cover { border-radius: 3.8% / 2.72%; }
+.foil .cover {
+  display: block; container-type: inline-size;
+  isolation: isolate; overflow: hidden; border: 0;
+  box-shadow: 0 2px 5px #1a0d0b66;
+}
+.foil .cover, .rack-card-back { background: var(--enamel-frame) center / 100% 100% no-repeat; }
+.foil .cover::before, .foil .cover::after { content: none; }
+.cover[role=button] { cursor: pointer; }
+.cover:focus-visible { outline: 3px solid #fff2b6; outline-offset: 4px; }
+
+/* Visible pigment placement is registered per watercolor in fillFoilFace. */
+.foil .cover .food {
+  position: absolute; inset: auto; margin: 0; padding: 0; border: 0; overflow: visible;
+  display: grid; place-items: center; isolation: auto; background: none; pointer-events: none;
+}
+.foil .cover .food img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 .85cqw .85cqw #1a0c0966); transform: none; transition: none;
+}
+.foil .food.missing::after { content: "待添加菜品图片"; color: #ffedc4; font: 4cqw var(--serif); }
+
+/* The lamp reads as a wide softbox on a convex glazed surface. The optical
+   layers are painted once and translated with the pointer or inspection grip. */
+.pearl-bloom, .porcelain-crackle, .foil-glare, .foil-settle-glint, .porcelain-rim {
+  z-index: 4;
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
+}
+.pearl-bloom::before, .foil-glare::before {
+  content: ""; position: absolute; inset: -21%;
+  transform: translate(calc((var(--foil-u) - .5)*29%),calc((var(--foil-v) - .5)*23%));
+  transition: transform 160ms ease-out;
+}
+.pearl-bloom::before {
+  background: radial-gradient(ellipse 35% 44% at 20% 18%,#a4d7c222,transparent 96%),
+    radial-gradient(ellipse 42% 40% at 82% 33%,#d7b1d225,transparent 96%);
+}
+.foil-glare {
+  box-shadow: inset 1px 1px 1px #fff0caad, inset -1px 0 1.1px #ffefcf75,
+    inset 0 -2px 2px #281306bf;
+}
+.foil-glare::before {
+  background: radial-gradient(ellipse 42% 24% at 74% 15%,#fff1d596 0%,#fff2d86e 42%,#fff0dc41 46%,#fff0dc10 63%,transparent 95%),
+    radial-gradient(ellipse 29% 31% at 92% 36%,#ffebc92c 0%,#f4e0bb20 54%,transparent 82%),
+    radial-gradient(ellipse 19% 15% at 22% 24%,#ffdbab24,transparent 90%),
+    radial-gradient(ellipse 41% 30% at 83% 78%,#b6dbd12b,transparent 92%);
+}
+/* A broad reflection of the lit window bends across the shoulder of the glaze. */
+.porcelain-glaze::after {
+  content: ""; position: absolute; right: -9%; top: -7%; width: 58%; height: 29%;
+  border-radius: 28% 42% 45% 65% / 40% 48% 59% 54%;
+  background: radial-gradient(ellipse at 43% 69%,#ffeac8aa,#fff2db61 55%,#fff1d500 95%);
+  opacity: calc(.16 + max(var(--foil-u) - .5,.5 - var(--foil-u)) * .24);
+  transform: translate3d(calc((var(--foil-u) - .5)*35%),calc((var(--foil-v) - .5)*42%),0) rotate(-19deg);
+}
+.porcelain-rim {
+  z-index: 8;
+  box-shadow: inset .32cqw .48cqw .40cqw #fff2cfb5,inset -.24cqw -.36cqw .32cqw #351d12cb,
+    inset 0 0 .22cqw .70cqw #fbe1ac55,inset .13cqw .24cqw .78cqw .96cqw #72523536;
+}
+.porcelain-crackle {
+  opacity: calc(.035 + max(var(--foil-u) - .5, .5 - var(--foil-u)) * .17);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='98' viewBox='0 0 96 98'%3E%3Cpath fill='none' stroke='%23f6efce' stroke-width='.68' d='m0 14 13 4 12-13-1-5m1 5 21 7 7-12M13 18l3 19 19 8 14-18-3-15m3 15 20 5 11-17-7-15m7 15 16-1M0 40l16-3m19 8 5 18 22 4 14-16-7-19m7 19 20-11M0 75l18-7 1-18-3-13m2 31 15 16 7-21m-7 21-9 14m38-31-3 18-6 13m6-13 18 2 10-13 9 1m-19 12-4 11m14-24-11-23'/%3E%3C/svg%3E");
+  background-size: 19% auto;
+  mask-image: radial-gradient(ellipse 58% 26% at calc(50% + var(--foil-u)*32%) 5%,#000,transparent),
+    radial-gradient(ellipse 18% 44% at 100% 56%,#0009,transparent);
+}
+/* Keep pigment and glass within the bevel as the plate turns edge-on. */
+#inspect-front :is(.porcelain-crackle,.pearl-bloom,.foil-glare) { transform: translateZ(3px); }
+#inspect-front .porcelain-rim { transform: translateZ(3.2px); }
+#inspect-front :is(.pearl-bloom,.foil-glare)::before { transition: none; }
+.foil-settle-glint {
+  opacity: 0;
+  background: radial-gradient(ellipse 61% 39% at 68% 18%,#ffefd076,#fff0de30 50%,transparent 100%),
+    radial-gradient(ellipse 44% 43% at 26% 61%,#a6c7c622,transparent);
+}
+body.paused :is(.pearl-bloom,.foil-glare)::before { transition: none; }
+@media(prefers-reduced-motion:reduce) {
+  :is(.pearl-bloom,.foil-glare)::before { transition: none; }
+}
+
+.foil .enamel-label, .foil .front-title, .foil .enamel-subtitle {
+  position: absolute; inset-inline: 12%; transform: translateY(-50%); margin: 0;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.foil .enamel-label {
+  top: 69.72%; display: flex; gap: 1.85cqw; justify-content: center; align-items: center;
+  color: #f6dcaa; font: 400 3.34cqw/1.15 var(--serif); letter-spacing: .16em;
+  text-shadow: 0 .14cqw .2cqw #3c1d10;
+}
+.enamel-label::before, .enamel-label::after {
+  content: ""; width: 3.86cqw; height: max(.3px,.14cqw); background: #d0b07e; opacity: .85;
+}
+.foil .front-title {
+  top: 76.95%; color: #fbe3a9; font: 700 8.8cqw/1.22 var(--serif);
+  letter-spacing: .065em; white-space: nowrap;
+  background: linear-gradient(#fff9db 17%,#f8e3b1 55%,#eac888 84%); background-clip: text; color: transparent;
+  filter: drop-shadow(.12cqw .23cqw .06cqw #35190b);
+}
+.foil .enamel-subtitle {
+  top: 83.05%; color: #ffedc9; font: italic 3.47cqw/1.22 Georgia,"Times New Roman",var(--serif);
+  text-shadow: .1cqw .23cqw .15cqw #2a130c;
+}
+@media (forced-colors:active) { .foil .front-title { color: CanvasText; } }
+
+/* The inspection grip supplies perspective. Keep the relief outside the
+   clipped optical layers so the plate and its cast shadow occupy different Z planes. */
+#inspect-card #inspect-front {
+  overflow: visible; isolation: auto; transform-style: preserve-3d;
+}
+#inspect-front .food { transform-style: preserve-3d; }
+#inspect-front .food img {
+  filter: none;
+  transform: translate3d(calc((var(--foil-u) - .5)*-10px),calc((var(--foil-v) - .5)*-8px),2px);
+}
+#inspect-front .food:not(.missing)::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--dish-silhouette) center / contain no-repeat;
+  filter: brightness(.12) blur(.84cqw); opacity: .46;
+  transform: translate3d(calc((var(--foil-u) - .5)*9px),calc(.8cqw + (var(--foil-v) - .5)*7px),1px);
+}
+#inspect-front .foil-settle-glint { transform: translateZ(3px); }
+#inspect-front, #inspect-front * { backface-visibility: hidden; }
+
+#thumbs { display:flex; min-width:0; max-width:min(49vw,420px); overflow-x:auto; scrollbar-width:thin; }
+#thumbs .thumb { flex:0 0 44px; }
+.thumb-initial { display:grid; place-items:center; width:29px; height:36px; border-radius:2px; background:#efdfb9; color:#594629; font-family:var(--serif); }
+.card-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.card-tools button, #card-editor button:not(.plain), #delete-dialog button {
+  min-height:42px; padding:7px 15px; border-radius:7px; border:1px solid #6b6571; background:transparent; color:inherit; font:inherit;
+}
+.card-tools button:hover { background:#302b36; border-color:#ada4b3; }
+.card-tools #add-card, #card-editor .primary { background:#f0ddb2; border-color:#efdaad; color:#31291f; }
+.card-tools #delete-card { color:#e5b9ad; }
+.empty-card { text-align:center; color:#e6ded1; font:24px var(--serif); }
+.feedback { margin:0; color:#e8d399; font-size:14px; }
+#card-editor, #delete-dialog { color:#342e28; }
+#card-editor { width:min(480px,94vw); }
+#card-form label { display:grid; gap:4px; margin:11px 0; font-weight:600; }
+#card-form input:not([type=file]), #card-form textarea {
+  width:100%; padding:8px 10px; border:1px solid #b8ae9b; border-radius:4px; color:#312c26; background:#fffdf7; font:14px/1.5 var(--ui-font);
+}
+#card-form textarea { resize:vertical; }
+.art-field { display:flex; align-items:center; gap:16px; margin:16px 0; }
+.art-field small, .editor-actions small { display:block; color:#655c51; font-size:12px; }
+.art-field small { margin-top:4px; }
+.art-preview { display:grid; place-items:center; width:94px; height:74px; flex:none; background:#e7e3d7; border:1px solid #c9beaa; font-size:12px; }
+.art-preview img { width:100%; height:100%; object-fit:contain; min-height:0; }
+.recipe-fields { padding:6px 0; border-block:1px solid #cfc5b3; }
+.recipe-fields summary { padding:7px 0; cursor:pointer; }
+.editor-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; }
+#delete-dialog { max-width:400px; }
+#delete-dialog .danger { background:#77392f; color:#fff; }
+.form-error { color:#842e24; margin:8px 0; }
+@media(max-width:385px){ .dock #thumbs { width:100%; max-width:100%; justify-content:flex-start; } .card-tools { gap:5px; } .card-tools button { padding-inline:12px; } }
+
+body[data-loading] main { visibility:hidden; }
+/* Clear type hierarchy and comfortably scrollable recipe sheets. */
+.inside,.verso{scroll-padding-bottom:32px}
+.inside .recipe-content,.verso #history,.small-history{padding-bottom:14px}
