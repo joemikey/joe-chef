@@ -258,6 +258,126 @@ categoryField.addEventListener('change', () => {
 });
 document.querySelectorAll('[data-forge]').forEach(b=>b.onclick=()=>forgeTab(b.dataset.forge));
 byId('add-ingredient').onclick=()=>inputRow(byId('field-ingredients'));
+
+/* G24 — Smart Recipe Text Parser & Song Watercolor Dish Prompt Helper */
+function parseSmartRecipe(raw) {
+  const lines = String(raw || '')
+    .replace(/\r/g, '\n')
+    .split('\n')
+    .map(l => l.replace(/^[\s•·\-*✅🔥📌👉🌟🍲🍳🥘]+/, '').trim())
+    .filter(Boolean);
+  let name = '';
+  const ingredients = [];
+  const steps = [];
+  let mode = 'auto';
+
+  for (const line of lines) {
+    if (/^(菜名|料理名|名称)[：:]\s*/.test(line)) {
+      name = line.replace(/^(菜名|料理名|名称)[：:]\s*/, '').trim();
+      continue;
+    }
+    if (/^(食材|用料|配料|材料|主料|辅料|准备食材)[：:\s]*$/.test(line)) {
+      mode = 'ing';
+      continue;
+    }
+    if (/^(食材|用料|配料|材料|主料)[：:]\s*\S/.test(line)) {
+      mode = 'ing';
+      const rest = line.replace(/^(食材|用料|配料|材料|主料)[：:]\s*/, '');
+      for (const seg of rest.split(/[、,，;；/]+/)) {
+        const clean = seg.trim();
+        if (!clean) continue;
+        const m = clean.match(/^(.+?)\s+(\d+.*|适量|少许|半个|一把|几滴|按需)$/);
+        ingredients.push(m ? [m[1].trim(), m[2].trim()] : [clean, '']);
+      }
+      continue;
+    }
+    if (/^(做法|步骤|制作步骤|烹制步骤|教程|流程)[：:\s]*$/.test(line)) {
+      mode = 'step';
+      continue;
+    }
+    if (/^(小贴士|贴士|提示|注意)[：:]/.test(line)) {
+      mode = 'step';
+      continue;
+    }
+
+    const stepNum = line.match(/^(?:第?[一二三四五六七八九十\d]+[步、.．)）]\s*|\(\d+\)\s*)(.+)$/);
+    if (stepNum) {
+      mode = 'step';
+      steps.push(stepNum[1].trim());
+      continue;
+    }
+
+    if (!name && mode === 'auto' && line.length <= 16 && !/[：:，。！？\d]/.test(line)) {
+      name = line;
+      continue;
+    }
+
+    if (mode === 'ing' || (mode === 'auto' && line.length <= 22 && /[：:\s]/.test(line) && !/[。！？]/.test(line))) {
+      const pair = line.match(/^([^：:\s]+(?:\s*[^：:\s]+)?)[：:\s]+(.+)$/);
+      if (pair) {
+        ingredients.push([pair[1].trim(), pair[2].trim()]);
+        continue;
+      }
+      if (mode === 'ing') {
+        ingredients.push([line, '']);
+        continue;
+      }
+    }
+
+    if (line.length >= 6) steps.push(line);
+  }
+  return { name, ingredients, steps };
+}
+
+byId('smart-parse-btn')?.addEventListener('click', () => {
+  const input = byId('smart-paste-input');
+  const feedback = byId('smart-paste-msg');
+  if (!input || !draft) return;
+  const parsed = parseSmartRecipe(input.value);
+  if (!parsed.name && !parsed.ingredients.length && !parsed.steps.length) {
+    feedback.textContent = '请先粘贴包含食材或做法的菜谱文字。';
+    return;
+  }
+  if (parsed.name && !byId('field-name').value.trim()) {
+    byId('field-name').value = parsed.name;
+    if (draft.inferCategory) categoryField.value = cardLibrary.categoryFor({ name: parsed.name });
+    renderForge();
+  }
+  if (parsed.ingredients.length) {
+    const host = byId('field-ingredients');
+    host.replaceChildren();
+    for (const [n, a] of parsed.ingredients) inputRow(host, n, a);
+  }
+  if (parsed.steps.length) {
+    const firstRows = byId('field-steps').querySelector('.phase-rows');
+    if (firstRows) {
+      firstRows.replaceChildren();
+      for (const s of parsed.steps) stepRow(firstRows, s);
+    }
+  }
+  window.teaSound?.playSeal?.();
+  feedback.textContent = `已智能拆入：${parsed.ingredients.length} 项食材、${parsed.steps.length} 步做法${parsed.name ? `（菜名：${parsed.name}）` : ''}。`;
+});
+
+byId('copy-art-prompt')?.addEventListener('click', async () => {
+  const dishName = byId('field-name')?.value.trim() || '家常料理';
+  const prompt = `一道热气腾腾的经典中式「${dishName}」，盛放在雅致宋式白瓷或青瓷盘中，俯视 45 度特写，工笔淡彩水彩手绘插画风格，菜色油润诱人、层次细节清晰，纯透明背景（无桌面、无餐具杂物、无任何文字水印），画面四周留白 12% 居中构图，1024×1024 正方形。`;
+  try {
+    await navigator.clipboard.writeText(prompt);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = prompt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  window.teaSound?.playSeal?.();
+  const feedback = byId('smart-paste-msg');
+  if (feedback) feedback.textContent = `已复制「${dishName}」同款水彩菜盘生图词，去 AI 绘图工具出图后拖入即可！`;
+});
 async function handleImage(file){
   if(!file||!draft)return;const session=draft,version=++session.version;byId('save-card').disabled=true;message('editor-error','');
   try{const blob=await prepareImage(file);if(session!==draft||version!==session.version)return;

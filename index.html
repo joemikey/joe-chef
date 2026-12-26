@@ -28,7 +28,7 @@ dialog{border:1px solid #cdc4b3;background:#faf7ec;color:var(--ink);border-radiu
   .dock button{height:44px}
 }
 .mast-actions{display:flex;align-items:center;gap:clamp(6px,2vw,22px)}.dish-shortcut{display:inline-flex;align-items:center;min-height:44px;color:#873e30;text-decoration:underline;text-underline-offset:4px;font:600 15px var(--serif)}.dish-shortcut:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:430px){.mast{margin-inline:12px;gap:6px}.mast-actions{gap:6px}.mast-actions .navbtn{padding-inline:4px;font-size:13px}.dish-shortcut{font-size:14px}.brand{gap:5px;font-size:20px}}
-</style><link rel="stylesheet" href="potato-foil.css?v=1.1.0"><link rel="stylesheet" href="dish-lever.css?v=1.1.0"><link rel="stylesheet" href="card-glow.css?v=1.1.0"><link rel="stylesheet" href="kitchen-aurora.css?v=1.1.0"><link rel="stylesheet" href="dish-collections.css?v=1.1.0"><link rel="stylesheet" href="nav-light.css?v=1.1.0"><link rel="stylesheet" href="acrylic-rack.css?v=1.1.0"><link rel="stylesheet" href="g12.css?v=1.1.0"><link rel="stylesheet" href="c2-stage.css?v=1.1.0"><link rel="stylesheet" href="poster-studio.css?v=1.1.0"></head><body class="foil-view" data-loading><div class="site">
+</style><link rel="stylesheet" href="potato-foil.css?v=1.2.0"><link rel="stylesheet" href="dish-lever.css?v=1.2.0"><link rel="stylesheet" href="card-glow.css?v=1.2.0"><link rel="stylesheet" href="kitchen-aurora.css?v=1.2.0"><link rel="stylesheet" href="dish-collections.css?v=1.2.0"><link rel="stylesheet" href="nav-light.css?v=1.2.0"><link rel="stylesheet" href="acrylic-rack.css?v=1.2.0"><link rel="stylesheet" href="g12.css?v=1.2.0"><link rel="stylesheet" href="c2-stage.css?v=1.2.0"><link rel="stylesheet" href="poster-studio.css?v=1.2.0"><link rel="stylesheet" href="g24-showcase.css?v=1.2.0"></head><body class="foil-view" data-loading><div class="site">
 <header class="mast"><div class="brand"><svg class="brand-emblem" aria-hidden="true" viewBox="0 0 48 48" fill="none"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 2 31 9 39 9 39 17 46 24 39 31 39 39 31 39 24 46 17 39 9 39 9 31 2 24 9 17 9 9 17 9Z"/><path d="M12 28h24M15 25a9 9 0 0 1 18 0M23 15h2M17 33h14"/></g></svg><span class="brand-wordmark"><strong>厨房之路</strong><small>已收录 <span class="brand-count" id="brand-count">00</span> 道</small></span></div><!-- From Uiverse.io by nima-mollazadeh - https://uiverse.io/nima-mollazadeh/terrible-panda-97
 MIT License, Copyright (c) nima-mollazadeh (XoCode) -->
 <nav class="mast-actions" aria-label="卡集导航"><button class="navbtn nav-light" id="unlocked-open" type="button" aria-controls="dish-collection" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>菜品总览</button><button class="navbtn nav-light" id="notes-open" type="button" aria-controls="notes" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2ZM4 17c0-1 1-2 2-2h13M9 4v6l2-1.5 2 1.5V4"/></svg>厨师秘笈</button></nav></header>
@@ -60,7 +60,7 @@ MIT License, Copyright (c) nima-mollazadeh (XoCode) -->
     </div>
   </div>
   <span class="sr" id="dish-switch-help">点按签筒摇签随机出三菜</span>
-  <div class="rack-controls"><nav class="dock dish-dock" aria-label="料理卡片操作"><button id="flip" aria-label="翻开菜谱" title="翻开菜谱（O）" aria-pressed="false"></button><button type="button" id="poster-open" aria-label="印制宋瓷海报" title="印制宋瓷海报" aria-controls="poster-studio" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><rect x="14.5" y="14.5" width="3.2" height="3.2" rx=".4"/></svg></button><button type="button" id="sound-toggle" data-sound="off" aria-label="开启茶室微声效" title="开启茶室微声效" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-waves" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/><path class="sound-mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button><button type="button" id="pure-stage" aria-label="纯净预览（隐藏界面）" title="纯净预览（隐藏界面）" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></nav>
+  <div class="rack-controls"><nav class="dock dish-dock" aria-label="料理卡片操作"><button id="flip" aria-label="翻开菜谱" title="翻开菜谱（O）" aria-pressed="false"></button><button type="button" id="grocery-open" aria-label="今日三菜采买单" title="今日三菜采买单（L）" aria-controls="grocery-dialog" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 12 2 2 4-4M9 17h6"/></svg></button><button type="button" id="poster-open" aria-label="印制宋瓷海报" title="印制宋瓷海报（P）" aria-controls="poster-studio" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><rect x="14.5" y="14.5" width="3.2" height="3.2" rx=".4"/></svg></button><button type="button" id="sound-toggle" data-sound="off" aria-label="开启茶室微声效" title="开启茶室微声效（M）" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-waves" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/><path class="sound-mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button><button type="button" id="pure-stage" aria-label="纯净预览（隐藏界面）" title="纯净预览（H）" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></nav>
 <!-- From Uiverse.io by nazar-gavrylyk - https://uiverse.io/nazar-gavrylyk/slippery-snake-30
 MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
 <div class="card-tools" aria-label="管理卡面"><button type="button" class="card-glow" id="add-card" aria-label="新增卡面" title="新增卡面"><span aria-hidden="true">＋</span></button><button type="button" id="edit-card" class="card-glow" aria-label="编辑卡面" title="编辑卡面"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m15 4 5 5M4 20l1-5L16 4a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19zM12 20h8"/></svg><span class="sr">编辑卡面</span></button></div></div>
@@ -75,6 +75,7 @@ MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
     <div class="wall-tools">
       <button type="button" class="collection-pill" id="wall-motion">暂停漂移</button>
       <button type="button" class="collection-pill" id="pure-wall">纯净壁纸</button>
+      <button type="button" class="collection-pill" id="vault-open" aria-controls="vault-dialog" aria-haspopup="dialog">藏匣备份</button>
       <div class="wall-search">
         <button type="button" id="wall-search-toggle" aria-label="搜索菜品" aria-controls="wall-search-input" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
         <input id="wall-search-input" type="search" placeholder="菜名、釉色或食材" aria-label="按菜名、釉色或食材搜索" inert>
@@ -140,7 +141,19 @@ MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
           <label>卡面短说明<textarea id="field-caption" rows="3" maxlength="160" placeholder="写下这道菜的特色或关键手法"></textarea></label>
           <div class="art-field" id="drop-image"><div class="art-preview"><img id="image-preview" alt="待保存的封面图片" hidden><span id="preview-empty">＋</span></div><div><button type="button" id="pick-image">拖拽 / 点击换图</button><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden><small>JPG · PNG · WebP · GIF · AVIF</small></div></div>
         </div>
-        <div id="forge-recipe-fields" hidden><h3>食材与用量</h3><div id="field-ingredients"></div><button type="button" id="add-ingredient">＋ 添加一项食材</button><div id="field-steps"></div></div>
+        <div id="forge-recipe-fields" hidden>
+          <details class="smart-paste-box">
+            <summary>粘贴整段菜谱 · 智能拆方 / AI 生图词</summary>
+            <div class="smart-paste-inner">
+              <textarea id="smart-paste-input" placeholder="把小红书、下厨房或 AI 给的整段菜谱粘贴到这里，点下方按钮一键自动拆入食材与步骤…"></textarea>
+              <div class="smart-paste-actions">
+                <button type="button" id="smart-parse-btn">智能拆入表单</button>
+                <button type="button" id="copy-art-prompt">复制同款水彩菜盘生图词</button>
+              </div>
+              <small id="smart-paste-msg"></small>
+            </div>
+          </details>
+          <h3>食材与用量</h3><div id="field-ingredients"></div><button type="button" id="add-ingredient">＋ 添加一项食材</button><div id="field-steps"></div></div>
       </section>
     </div>
     <p class="form-error" id="editor-error" role="alert" hidden></p>
@@ -222,7 +235,8 @@ MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
         <div class="poster-group">
           <label class="poster-label" for="poster-signature">落款印签（选填）</label>
           <input id="poster-signature" type="text" maxlength="24" placeholder="留空仅印朱砂小印">
-          <p class="poster-hint">会自动记住你的落款，适合发小红书、朋友圈或短视频封面。</p>
+          <label class="poster-toggle-row"><input id="poster-qr-toggle" type="checkbox"><span>底角印入网页二维码（扫码体验同款）</span></label>
+          <p class="poster-hint">会自动记住你的落款与二维码偏好，适合发小红书、朋友圈或短视频。</p>
         </div>
         <p class="poster-notice" id="poster-notice" hidden></p>
         <div class="poster-actions">
@@ -232,4 +246,47 @@ MIT License, Copyright (c) nazar-gavrylyk (Nazar) -->
       </aside>
     </div>
   </div>
-</dialog><script src="journal.js?v=1.1.0"></script><script src="card-library.js?v=1.1.0"></script><script src="tea-audio.js?v=1.1.0"></script><script src="gallery.js?v=1.1.0"></script><script src="acrylic-rack.js?v=1.1.0"></script><script src="g12.js?v=1.1.0"></script><script src="card-editor.js?v=1.1.0"></script><script src="dish-collections.js?v=1.1.0"></script><script src="poster-studio.js?v=1.1.0"></script><script src="c2-stage.js?v=1.1.0"></script></body></html>
+</dialog>
+<dialog id="grocery-dialog" aria-labelledby="grocery-title">
+  <div class="song-modal-shell">
+    <header class="song-modal-head">
+      <div><small>厨房之路 · 案头备菜</small><h2 id="grocery-title">今日三菜采买单</h2></div>
+      <button type="button" class="song-modal-close" id="grocery-close">收起 ×</button>
+    </header>
+    <div class="song-modal-body">
+      <div class="grocery-dishes" id="grocery-dishes"></div>
+      <div id="grocery-body"></div>
+    </div>
+    <footer class="song-modal-foot">
+      <button type="button" class="song-btn-ghost" id="grocery-reset">清空勾选</button>
+      <button type="button" class="song-btn-primary" id="grocery-copy">一键复制采买单</button>
+    </footer>
+  </div>
+</dialog>
+<dialog id="vault-dialog" aria-labelledby="vault-title">
+  <div class="song-modal-shell">
+    <header class="song-modal-head">
+      <div><small>厨房之路 · 本地珍藏</small><h2 id="vault-title">藏匣备份与恢复</h2></div>
+      <button type="button" class="song-modal-close" id="vault-close">收起 ×</button>
+    </header>
+    <div class="song-modal-body">
+      <section class="vault-card">
+        <h3>整盒菜谱打包导出 / 跨设备恢复</h3>
+        <p id="vault-stat">正在读取本地藏匣数据…</p>
+        <div class="vault-row">
+          <button type="button" class="song-btn-primary" id="vault-export">导出藏匣备份 (.json)</button>
+          <button type="button" class="song-btn-ghost" id="vault-import-btn">导入备份文件</button>
+          <input type="file" id="vault-import-file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+      <section class="vault-card">
+        <h3>恢复已销毁的内置菜卡</h3>
+        <p>如曾误删 35 道内置名菜中的任意一张，可在此一键还原，不影响你的其他自定义菜卡。</p>
+        <div class="vault-row">
+          <button type="button" class="song-btn-ghost" id="vault-restore-seeds">内置 35 菜完好无缺失</button>
+        </div>
+      </section>
+      <p class="poster-hint" id="vault-msg" role="status"></p>
+    </div>
+  </div>
+</dialog><script src="journal.js?v=1.2.0"></script><script src="card-library.js?v=1.2.0"></script><script src="tea-audio.js?v=1.2.0"></script><script src="gallery.js?v=1.2.0"></script><script src="acrylic-rack.js?v=1.2.0"></script><script src="g12.js?v=1.2.0"></script><script src="card-editor.js?v=1.2.0"></script><script src="dish-collections.js?v=1.2.0"></script><script src="poster-studio.js?v=1.2.0"></script><script src="g24-showcase.js?v=1.2.0"></script><script src="c2-stage.js?v=1.2.0"></script></body></html>

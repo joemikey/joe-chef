@@ -163,6 +163,35 @@ const teaSound = (() => {
     });
   }
 
+  function playLock(locked = true) {
+    run((ac, t) => {
+      if (locked) {
+        // Warm smoked-walnut mortise latch + subtle gilded porcelain pin
+        tone(ac, { f0: 245, f1: 112, start: t, dur: 0.044, gain: 0.15 });
+        tone(ac, { f0: 1980, f1: 1930, start: t + 0.006, dur: 0.038, gain: 0.042 });
+        noiseBurst(ac, { buffer: whiteBuf, start: t, dur: 0.02, gain: 0.045, f0: 1450, q: 2.6, attack: 0.002 });
+      } else {
+        tone(ac, { f0: 180, f1: 265, start: t, dur: 0.032, gain: 0.10 });
+        noiseBurst(ac, { buffer: whiteBuf, start: t, dur: 0.018, gain: 0.035, f0: 1850, q: 2.0, attack: 0.002 });
+      }
+    });
+  }
+
+  function playChime() {
+    // Celadon tea-bowl chime for explicit kitchen timer completion
+    const ac = ensureContext();
+    if (!ac) return;
+    try {
+      const t = ac.currentTime + 0.01;
+      for (const offset of [0, 0.36]) {
+        const vol = offset === 0 ? 1 : 0.72;
+        tone(ac, { f0: 784, f1: 782, start: t + offset, dur: 1.25, gain: 0.095 * vol });
+        tone(ac, { f0: 1174.66, f1: 1171, start: t + offset + 0.006, dur: 0.95, gain: 0.052 * vol });
+        tone(ac, { f0: 1567.98, f1: 1563, start: t + offset + 0.012, dur: 0.65, gain: 0.026 * vol });
+      }
+    } catch {}
+  }
+
   function playToggleOn() {
     const ac = ensureContext();
     if (!ac) return;
@@ -270,7 +299,9 @@ const teaSound = (() => {
     playTile,
     playFlip,
     playBook,
-    playSeal
+    playSeal,
+    playLock,
+    playChime
   };
 })();
 window.teaSound = teaSound;

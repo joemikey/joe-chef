@@ -5,10 +5,205 @@
    posters: Today's 3-Dish Balanced Menu, Single Porcelain Card, and Cooking Journal Entry. */
 (() => {
   const SIG_KEY = 'kitchen-road-poster-signature';
+  const QR_KEY = 'kitchen-road-poster-qr';
   const DEFAULT_SIG = '厨房之路 · 料理卡集';
+  const PUBLIC_DEMO_URL = 'https://joemikey.github.io/joe-chef/';
   const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
   const CATEGORY_TITLES = new Map(window.KITCHEN_JOURNAL.dishCategories.map(c => [c.id, c.title]));
   const GLAZE_COLORS = new Map(window.KITCHEN_JOURNAL.enamels.map(e => [e.id, e.color]));
+
+  /* Compact ISO-18004 Byte-mode QR Matrix Generator (single-block versions 2-M, 3-M, 4-L, 5-L) */
+  const QR_GF_EXP = new Uint8Array(512);
+  const QR_GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      QR_GF_EXP[i] = x;
+      QR_GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+  })();
+
+  function qrRsCompute(data, ecCount) {
+    let gen = [1];
+    for (let i = 0; i < ecCount; i++) {
+      const next = new Array(gen.length + 1).fill(0);
+      const factor = QR_GF_EXP[i];
+      for (let j = 0; j < gen.length; j++) {
+        next[j] ^= gen[j];
+        if (gen[j]) next[j + 1] ^= QR_GF_EXP[QR_GF_LOG[gen[j]] + QR_GF_LOG[factor]];
+      }
+      gen = next;
+    }
+    const rem = new Uint8Array(ecCount);
+    for (const b of data) {
+      const lead = b ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecCount - 1] = 0;
+      if (lead) {
+        const logLead = QR_GF_LOG[lead];
+        for (let i = 0; i < ecCount; i++) {
+          if (gen[i + 1]) rem[i] ^= QR_GF_EXP[logLead + QR_GF_LOG[gen[i + 1]]];
+        }
+      }
+    }
+    return rem;
+  }
+
+  function qrFormatBits(ecLevelBits, mask) {
+    const data = (ecLevelBits << 3) | mask;
+    let rem = data << 10;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function makeQrMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    // Single-block ISO-18004 specs: [ver, size, dataBytes, ecBytes, ecBits(L=1,M=0), alignPos]
+    const specs = [
+      [2, 25, 28, 16, 0, 18],
+      [3, 29, 44, 26, 0, 22],
+      [4, 33, 80, 20, 1, 26],
+      [5, 37, 108, 26, 1, 30]
+    ];
+    const spec = specs.find(s => bytes.length <= s[2] - 2) || specs[specs.length - 1];
+    const [, size, dataCap, ecCount, ecBits, alignPos] = spec;
+    const clipped = bytes.slice(0, dataCap - 2);
+
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(clipped.length, 8);
+    for (const b of clipped) pushBits(b, 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0;
+      for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      codewords.push(byte);
+    }
+    const pads = [0xec, 0x11];
+    for (let p = 0; codewords.length < dataCap; p++) codewords.push(pads[p & 1]);
+    const ec = qrRsCompute(codewords, ecCount);
+    const allBytes = [...codewords, ...ec];
+
+    const grid = Array.from({ length: size }, () => new Int8Array(size)); // 0 empty, 1 light, 2 dark
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, dark) => {
+      if (r < 0 || c < 0 || r >= size || c >= size) return;
+      grid[r][c] = dark ? 2 : 1;
+      isFunc[r][c] = 1;
+    };
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFunc(r0 + dr, c0 + dc, dark);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+        setFunc(alignPos + dr, alignPos + dc, dark);
+      }
+    }
+    for (let i = 8; i < size - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+    setFunc(size - 8, 8, true);
+    // Reserve format areas
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, false);
+      if (!isFunc[i][8]) setFunc(i, 8, false);
+    }
+    for (let i = size - 8; i < size; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, false);
+      if (!isFunc[i][8]) setFunc(i, 8, false);
+    }
+
+    // Zig-zag bit placement
+    let bitIdx = 0;
+    const totalBits = allBytes.length * 8;
+    const mask = 0; // (r + c) % 2 === 0
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      const upward = (((size - 1 - col) >> 1) & 1) === 0;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (isFunc[r][c]) continue;
+          let bit = 0;
+          if (bitIdx < totalBits) {
+            bit = (allBytes[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+            bitIdx++;
+          }
+          if (((r + c) & 1) === 0) bit ^= 1;
+          grid[r][c] = bit ? 2 : 1;
+        }
+      }
+    }
+
+    // Write format info
+    const fmt = qrFormatBits(ecBits, mask);
+    const fmtDark = i => Boolean((fmt >> i) & 1);
+    const cCoords = [0, 1, 2, 3, 4, 5, 7, 8];
+    for (let i = 0; i < 8; i++) setFunc(8, cCoords[i], fmtDark(14 - i));
+    const rCoords = [7, 5, 4, 3, 2, 1, 0];
+    for (let i = 0; i < 7; i++) setFunc(rCoords[i], 8, fmtDark(6 - i));
+    for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, fmtDark(14 - i));
+    for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, fmtDark(7 - i));
+
+    return { size, grid };
+  }
+
+  function resolveShareUrl() {
+    if (location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+      return location.origin + location.pathname;
+    }
+    return PUBLIC_DEMO_URL;
+  }
+
+  function drawQrBadge(c, rightX, bottomY, theme) {
+    const url = resolveShareUrl();
+    const { size, grid } = makeQrMatrix(url);
+    const quiet = 3;
+    const total = size + quiet * 2;
+    const cell = 2;
+    const boxSize = total * cell;
+    const x = Math.round(rightX - boxSize - 3);
+    const y = Math.round(bottomY - boxSize - 3);
+
+    c.save();
+    roundedRectPath(c, x - 3, y - 3, boxSize + 6, boxSize + 6, 4);
+    c.fillStyle = theme === 'dark' ? '#f5ebd6' : '#fffaf0';
+    c.fill();
+    c.strokeStyle = theme === 'dark' ? 'rgba(223, 194, 135, 0.55)' : 'rgba(145, 61, 46, 0.42)';
+    c.lineWidth = 1.4;
+    c.stroke();
+
+    c.fillStyle = '#221710';
+    for (let r = 0; r < size; r++) {
+      for (let col = 0; col < size; col++) {
+        if (grid[r][col] === 2) {
+          c.fillRect(x + (col + quiet) * cell, y + (r + quiet) * cell, cell, cell);
+        }
+      }
+    }
+    c.restore();
+    return { x: x - 3, w: boxSize + 6 };
+  }
 
   const dialog = byId('poster-studio');
   if (!dialog) return;
@@ -16,6 +211,7 @@
   const ctx = canvas.getContext('2d');
   const stageMeta = byId('poster-meta');
   const sigInput = byId('poster-signature');
+  const qrCheck = byId('poster-qr-toggle');
   const attemptGroup = byId('poster-attempt-group');
   const attemptSelect = byId('poster-attempt-select');
   const noticeEl = byId('poster-notice');
@@ -27,13 +223,16 @@
     theme: 'dark',      // 'dark' | 'xuan'
     ratio: '3:4',       // '3:4' (1200x1600) | '9:16' (1080x1920)
     attemptIndex: 0,
-    signature: DEFAULT_SIG
+    signature: DEFAULT_SIG,
+    showQr: false
   };
   try {
     const savedSig = localStorage.getItem(SIG_KEY);
     if (savedSig !== null) state.signature = savedSig;
+    state.showQr = localStorage.getItem(QR_KEY) === 'on';
   } catch {}
   sigInput.value = state.signature;
+  if (qrCheck) qrCheck.checked = state.showQr;
 
   const imgCache = new Map();
   let renderTicket = 0;
@@ -483,7 +682,7 @@
     c.lineWidth = 1.2;
     c.beginPath();
     c.moveTo(padX, footY);
-    c.lineTo(W - padX, footY);
+    c.lineTo(state.showQr ? W - padX - 92 : W - padX, footY);
     c.stroke();
 
     const midY = footY + 38;
@@ -500,16 +699,31 @@
       c.restore();
     }
 
-    drawCinnabarSeal(c, W - padX - 32, midY - 16, 32, '味', theme === 'xuan');
-
-    if (rightTag) {
+    if (state.showQr) {
+      const qr = drawQrBadge(c, W - padX, H - 60, theme);
       c.save();
       c.textAlign = 'right';
       c.textBaseline = 'middle';
       c.fillStyle = muted;
-      c.font = '400 19px "LXGW WenKai", "Noto Serif SC", serif';
-      c.fillText(fitText(c, rightTag, W * 0.40), W - padX - 46, midY + 1);
+      c.font = '400 18px "LXGW WenKai", "Noto Serif SC", serif';
+      c.fillText('扫码体验同款', qr.x - 16, midY - 12);
+      if (rightTag) {
+        c.fillStyle = theme === 'dark' ? '#9e8f77' : '#8d7862';
+        c.font = '400 15px "LXGW WenKai", "Noto Serif SC", serif';
+        c.fillText(fitText(c, rightTag, W * 0.34), qr.x - 16, midY + 14);
+      }
       c.restore();
+    } else {
+      drawCinnabarSeal(c, W - padX - 32, midY - 16, 32, '味', theme === 'xuan');
+      if (rightTag) {
+        c.save();
+        c.textAlign = 'right';
+        c.textBaseline = 'middle';
+        c.fillStyle = muted;
+        c.font = '400 19px "LXGW WenKai", "Noto Serif SC", serif';
+        c.fillText(fitText(c, rightTag, W * 0.40), W - padX - 46, midY + 1);
+        c.restore();
+      }
     }
   }
 
@@ -1129,6 +1343,11 @@
     clearTimeout(sigTimer);
     sigTimer = setTimeout(renderPoster, 120);
   };
+  qrCheck?.addEventListener('change', () => {
+    state.showQr = qrCheck.checked;
+    try { localStorage.setItem(QR_KEY, state.showQr ? 'on' : 'off'); } catch {}
+    renderPoster();
+  });
 
   downloadBtn.onclick = downloadPoster;
   shareBtn.onclick = sharePoster;

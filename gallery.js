@@ -390,7 +390,13 @@ function choose(index, animated = true, direction, dealOrder = null, keepInspect
     return;
   }
   const committingDeal = direction === 'deal-commit';
-  if (!committingDeal) window.stopRackMotion?.();
+  if (!committingDeal) {
+    window.stopRackMotion?.();
+    if (animated && window.lockedSlots?.size) {
+      window.lockedSlots.clear();
+      document.dispatchEvent(new Event('gallery-locks-changed'));
+    }
+  }
   current = (index + dishes.length) % dishes.length;
   if (dealOrder) rackOrder = dealOrder;
   else {
@@ -420,17 +426,34 @@ function choose(index, animated = true, direction, dealOrder = null, keepInspect
     detail: {dish, index: current, currentArt: art, count: dishes.length}
   }));
 }
+window.lockedSlots = new Set();
 function drawWithLever() {
   if (dishSwitch.disabled || dishes.length < 2) return;
-  shakeLots();
-  window.teaSound?.playLots();
   if (dishes.length === 2) {
+    shakeLots();
+    window.teaSound?.playLots();
     const other = current === 0 ? 1 : 0;
     choose(other, true, 'deal', [other, current]);
     return;
   }
-  const oldFront = new Set([current, rackOrder[1], rackOrder.at(-1)]);
+  const locks = window.lockedSlots;
+  if (locks.has('left') && locks.has('center') && locks.has('right')) {
+    document.dispatchEvent(new Event('gallery-all-locked'));
+    if (typeof message === 'function') {
+      message('library-status', '三张菜卡已全部锁定，轻点任意朱砂锁解锁即可再摇签。', { autoHideMs: 2600 });
+    }
+    return;
+  }
+  shakeLots();
+  window.teaSound?.playLots();
+  const oldLeft = rackOrder.length === dishes.length ? rackOrder.at(-1) : (current - 1 + dishes.length) % dishes.length;
+  const oldRight = rackOrder.length === dishes.length ? rackOrder[1] : (current + 1) % dishes.length;
+  const oldFront = new Set([current, oldRight, oldLeft]);
   const chosen = new Set();
+  if (locks.has('center')) chosen.add(current);
+  if (locks.has('left')) chosen.add(oldLeft);
+  if (locks.has('right')) chosen.add(oldRight);
+
   const indices = dishes.map((_, i) => i);
   function pickFromBucket(predicate, oldSlotIndex) {
     const remaining = indices.filter(i => !chosen.has(i));
@@ -443,13 +466,14 @@ function drawWithLever() {
     chosen.add(index);
     return index;
   }
-  const center = pickFromBucket(d => d.category === 'meat' || d.category === 'seafood', current);
-  const left = pickFromBucket(d => d.category === 'veg', rackOrder.at(-1));
-  const right = pickFromBucket(d => d.category !== 'meat' && d.category !== 'seafood' && d.category !== 'veg', rackOrder[1]);
+  const center = locks.has('center') ? current : pickFromBucket(d => d.category === 'meat' || d.category === 'seafood', current);
+  const left = locks.has('left') ? oldLeft : pickFromBucket(d => d.category === 'veg', oldLeft);
+  const right = locks.has('right') ? oldRight : pickFromBucket(d => d.category !== 'meat' && d.category !== 'seafood' && d.category !== 'veg', oldRight);
   const front = new Set([left, center, right]);
   const rear = dishes.map((_, i) => i).filter(i => !front.has(i));
   choose(center, true, 'deal', [center, right, ...rear, left]);
 }
+window.triggerBalancedDraw = drawWithLever;
 dishSwitch.addEventListener('change', drawWithLever);
 function stepRack(direction) {
   if (dishSwitch.disabled || dishes.length < 2) return;
@@ -508,6 +532,8 @@ function setPureStage(enabled) {
 }
 pureStage.onclick = () => setPureStage(!document.body.hasAttribute('data-pure-stage'));
 pureStageExit.onclick = () => setPureStage(false);
+window.setPureStage = setPureStage;
+window.stepRack = stepRack;
 media.addEventListener('change',()=>{if(opened) window.syncInspectMode?.();});
 function positionFoil(target, event) {
   const r=target.getBoundingClientRect();
