@@ -1,0 +1,26 @@
+{
+  "name": "厨房之路 · 料理卡集",
+  "short_name": "厨房之路",
+  "description": "宋式茶肆风家庭料理卡集，支持三菜均衡摇签、翻阅厨师秘笈、实做手记与宋瓷海报印制。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#19110d",
+  "theme_color": "#20160e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

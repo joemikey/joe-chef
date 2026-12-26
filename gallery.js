@@ -412,6 +412,7 @@ function choose(index, animated = true, direction, dealOrder = null, keepInspect
   byId('source-label').textContent = dish.imageURL ? '自选菜品图片' : (dish.example ? '示例菜品 · 水彩封面' : (art ? '水彩封面' : ''));
   dishSwitch.disabled = dishes.length < 2;
   byId('dish-switch-help').textContent = dishSwitch.disabled ? '当前仅一道菜' : '点按签筒摇签随机出三菜';
+  if (animated && previous !== current && direction !== 'deal' && !committingDeal) window.teaSound?.playTile();
   window.paintRack?.(animated && previous !== current ? direction : null);
   if (animated || committingDeal) writeAddress(dish.id);
   byId('announce').textContent = dish.name+'，第 '+(current+1)+' 张';
@@ -422,6 +423,7 @@ function choose(index, animated = true, direction, dealOrder = null, keepInspect
 function drawWithLever() {
   if (dishSwitch.disabled || dishes.length < 2) return;
   shakeLots();
+  window.teaSound?.playLots();
   if (dishes.length === 2) {
     const other = current === 0 ? 1 : 0;
     choose(other, true, 'deal', [other, current]);
@@ -571,4 +573,10 @@ document.addEventListener('keydown',e=>{
 const linkedDish = new URLSearchParams(location.search).get('dish') ||
   document.documentElement.dataset.startDish ||
   'egg-fried-rice';
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  }, { once: true });
+}
 
